@@ -1,0 +1,429 @@
+# Application Settings
+app:
+  name: "Vedic Astro-Financial Intelligence Platform"
+  version: "1.0.0"
+  author: "Your Name"
+  debug_mode: false
+
+# UI Settings
+ui:
+  theme: "light"  # Options: light, dark
+  page_icon: "🔮"
+  layout: "wide"  # Options: wide, centered
+  sidebar_state: "expanded"  # Options: expanded, collapsed, auto
+
+# Market Data Settings
+market_data:
+  default_period: "3mo"  # Options: 1d, 5d, 1mo, 3mo, 6mo, 1y, 2y, 5y
+  cache_ttl: 300  # seconds (5 minutes)
+  data_source: "yahoo"  # Options: yahoo, alpha_vantage, custom
+
+  # Indian Indices
+  indices:
+    nifty50:
+      name: "Nifty 50"
+      symbol: "^NSEI"
+      enabled: true
+    sensex:
+      name: "Sensex"
+      symbol: "^BSESN"
+      enabled: true
+    banknifty:
+      name: "Bank Nifty"
+      symbol: "^NSEBANK"
+      enabled: true
+
+  # Commodities
+  commodities:
+    gold:
+      name: "Gold"
+      symbol: "GC=F"
+      enabled: true
+    silver:
+      name: "Silver"
+      symbol: "SI=F"
+      enabled: true
+    crude:
+      name: "Crude Oil"
+      symbol: "CL=F"
+      enabled: true
+
+  # Default Stocks (Nifty 50 constituents)
+  stocks:
+    - name: "Reliance"
+      symbol: "RELIANCE.NS"
+      sector: "Energy"
+    - name: "TCS"
+      symbol: "TCS.NS"
+      sector: "IT"
+    - name: "HDFC Bank"
+      symbol: "HDFCBANK.NS"
+      sector: "Banking"
+    - name: "Infosys"
+      symbol: "INFY.NS"
+      sector: "IT"
+    - name: "ICICI Bank"
+      symbol: "ICICIBANK.NS"
+      sector: "Banking"
+    - name: "Bharti Airtel"
+      symbol: "BHARTIARTL.NS"
+      sector: "Telecom"
+    - name: "ITC"
+      symbol: "ITC.NS"
+      sector: "FMCG"
+    - name: "Kotak Bank"
+      symbol: "KOTAKBANK.NS"
+      sector: "Banking"
+    - name: "Axis Bank"
+      symbol: "AXISBANK.NS"
+      sector: "Banking"
+    - name: "LT"
+      symbol: "LT.NS"
+      sector: "Infrastructure"
+    - name: "HCL Tech"
+      symbol: "HCLTECH.NS"
+      sector: "IT"
+    - name: "Wipro"
+      symbol: "WIPRO.NS"
+      sector: "IT"
+    - name: "Asian Paints"
+      symbol: "ASIANPAINT.NS"
+      sector: "Consumer"
+    - name: "Maruti Suzuki"
+      symbol: "MARUTI.NS"
+      sector: "Auto"
+    - name: "Bajaj Finance"
+      symbol: "BAJFINANCE.NS"
+      sector: "Finance"
+
+# Vedic Astronomy Settings
+vedic:
+  # Lunar Phase Settings
+  lunar:
+    enabled: true
+    reference_new_moon: "2024-01-11"  # Known new moon date
+    lunar_cycle_days: 29.53
+
+  # Nakshatra Settings
+  nakshatra:
+    enabled: true
+    total_nakshatras: 27
+
+  # Planetary Settings
+  planetary:
+    enabled: true
+    planets:
+      jupiter:
+        cycle_years: 12
+        weight: 0.35
+        influence: "expansion"
+      saturn:
+        cycle_years: 29
+        weight: 0.25
+        influence: "restriction"
+      mercury:
+        cycle_days: 88
+        weight: 0.20
+        influence: "volatility"
+      venus:
+        cycle_days: 225
+        weight: 0.15
+        influence: "harmony"
+      mars:
+        cycle_days: 687
+        weight: 0.18
+        influence: "energy"
+
+# NLP Sentiment Analysis Settings
+nlp:
+  enabled: true
+  news_sources:
+    - "Economic Times"
+    - "Bloomberg"
+    - "Reuters"
+    - "CNBC"
+    - "MoneyControl"
+
+  # Sentiment Model
+  sentiment_model: "simulated"  # Options: simulated, finbert, custom
+  confidence_threshold: 0.6
+  max_articles: 10
+
+  # API Configuration (optional)
+  newsapi:
+    enabled: false
+    api_key: ""  # Set via environment variable NEWS_API_KEY
+    endpoint: "https://newsapi.org/v2/everything"
+
+  alpha_vantage:
+    enabled: false
+    api_key: ""  # Set via environment variable ALPHA_VANTAGE_KEY
+
+# Machine Learning Settings
+ml:
+  # Model Configuration
+  models:
+    lstm:
+      enabled: true
+      weight: 0.40
+      lookback_period: 60
+      epochs: 50
+      batch_size: 32
+
+    xgboost:
+      enabled: true
+      weight: 0.35
+      n_estimators: 100
+      learning_rate: 0.1
+      max_depth: 5
+
+    statistical:
+      enabled: true
+      weight: 0.25
+      method: "arima"
+
+  # Feature Engineering
+  features:
+    technical:
+      - "price_returns"
+      - "volatility"
+      - "rsi"
+      - "moving_averages"
+      - "volume"
+
+    vedic:
+      - "lunar_sentiment"
+      - "tithi_normalized"
+      - "planetary_combined"
+      - "nakshatra_strength"
+
+    sentiment:
+      - "news_score"
+      - "sentiment_magnitude"
+
+  # Training Configuration
+  training:
+    test_size: 0.2
+    validation_split: 0.1
+    random_state: 42
+    cross_validation_folds: 5
+
+# Technical Indicators Settings
+technical:
+  rsi:
+    period: 14
+    overbought: 70
+    oversold: 30
+
+  moving_averages:
+    short: 20
+    medium: 50
+    long: 200
+
+  bollinger_bands:
+    period: 20
+    std_dev: 2
+
+  macd:
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+
+# Forecasting Settings
+forecasting:
+  horizon_days: 5
+  confidence_intervals: [0.68, 0.95]  # 1-sigma, 2-sigma
+  min_confidence_threshold: 30
+
+  # Feature Weights
+  feature_weights:
+    technical: 0.40
+    vedic: 0.30
+    sentiment: 0.30
+
+# Backtesting Settings
+backtesting:
+  initial_capital: 100000
+  commission_rate: 0.001  # 0.1%
+  slippage: 0.0005  # 0.05%
+
+  strategies:
+    lunar_phase:
+      enabled: true
+      description: "Trade based on lunar phases"
+
+    nakshatra_rotation:
+      enabled: true
+      description: "Sector rotation based on Nakshatra"
+
+    planetary_transit:
+      enabled: true
+      description: "Trade on planetary signals"
+
+    combined:
+      enabled: true
+      description: "Multi-signal strategy"
+
+  # Performance Metrics
+  metrics:
+    - "total_return"
+    - "sharpe_ratio"
+    - "max_drawdown"
+    - "win_rate"
+    - "profit_factor"
+    - "calmar_ratio"
+
+# Visualization Settings
+visualization:
+  charts:
+    candlestick:
+      increasing_color: "#26a69a"
+      decreasing_color: "#ef5350"
+
+    lunar_markers:
+      full_moon_color: "rgba(255, 215, 0, 0.3)"
+      new_moon_color: "rgba(138, 43, 226, 0.3)"
+
+    theme: "plotly_white"  # Options: plotly_white, plotly_dark, ggplot2, seaborn
+
+  # Color Schemes
+  colors:
+    bullish: "#10b981"
+    bearish: "#ef4444"
+    neutral: "#f59e0b"
+    primary: "#667eea"
+    secondary: "#764ba2"
+
+# Alerts & Notifications
+alerts:
+  enabled: false
+
+  # Alert Conditions
+  conditions:
+    - type: "lunar_phase"
+      phases: ["Full Moon", "New Moon"]
+      message: "High volatility expected"
+
+    - type: "sentiment"
+      threshold: 0.7
+      direction: "positive"
+      message: "Strong positive sentiment detected"
+
+    - type: "technical"
+      indicator: "rsi"
+      condition: "oversold"
+      message: "RSI indicates oversold conditions"
+
+  # Notification Channels
+  channels:
+    email:
+      enabled: false
+      smtp_server: ""
+      smtp_port: 587
+      sender_email: ""
+      receiver_email: ""
+
+    telegram:
+      enabled: false
+      bot_token: ""
+      chat_id: ""
+
+    slack:
+      enabled: false
+      webhook_url: ""
+
+# Logging Settings
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  log_file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Performance Settings
+performance:
+  enable_caching: true
+  cache_directory: "data/cache"
+  max_cache_size_mb: 100
+  parallel_processing: false
+  num_workers: 4
+
+# Security Settings
+security:
+  api_rate_limiting:
+    enabled: true
+    requests_per_minute: 60
+
+  input_validation:
+    enabled: true
+    max_symbol_length: 20
+    allowed_characters: "A-Za-z0-9.-_"
+
+  session_timeout_minutes: 60
+
+# Database Settings (Optional)
+database:
+  enabled: false
+  type: "sqlite"  # Options: sqlite, postgresql, mysql
+
+  sqlite:
+    path: "data/vedic_finance.db"
+
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "vedic_finance"
+    user: ""
+    password: ""
+
+# External APIs Configuration
+external_apis:
+  yahoo_finance:
+    enabled: true
+    timeout: 10
+
+  newsapi:
+    enabled: false
+    api_key: "pub_9f96b6b7b2a4494184aa7530ebbe76d0"
+    base_url: "https://newsapi.org/v2"
+
+  alpha_vantage:
+    enabled: false
+    api_key: "W2310A34XRDUSB9Q"
+    base_url: "https://www.alphavantage.co"
+
+  finnhub:
+    enabled: false
+    api_key: "d33laq1r01qib1p1hjrgd33laq1r01qib1p1hjs0"
+    base_url: "https://finnhub.io/api/v1"
+
+# Experimental Features
+experimental:
+  quantum_signals:
+    enabled: false
+    description: "Quantum computing-based pattern recognition"
+
+  social_sentiment:
+    enabled: false
+    description: "Twitter/Reddit sentiment analysis"
+
+  alternative_data:
+    enabled: false
+    description: "Satellite imagery, web scraping"
+
+# Disclaimer
+disclaimer: |
+  IMPORTANT: This software is for educational and research purposes only.
+  - NOT Financial Advice
+  - No Guarantee of Results
+  - Past Performance ≠ Future Results
+  - Trading involves substantial risk
+  - Consult licensed financial advisors
+  - Use at your own risk
+
+# License
+license: "MIT"
+
+# Contact Information
+contact:
+  github: "https://github.com/prosenjitmitra-we/vedic-finance-ai"

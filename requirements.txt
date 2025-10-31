@@ -1,0 +1,13 @@
+streamlit
+pandas
+numpy
+plotly
+yfinance
+scikit-learn
+transformers
+torch
+shap
+requests
+beautifulsoup4
+lxml
+python-dateutil
